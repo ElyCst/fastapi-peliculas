@@ -1,4 +1,6 @@
-const API = "https://fastapi-peliculas-urni.onrender.com";
+const API = ["localhost", "127.0.0.1"].includes(window.location.hostname)
+  ? "https://fastapi-peliculas-4rrv.vercel.app"
+  : window.location.origin;
 
 const elemento = (id) => document.getElementById(id);
 

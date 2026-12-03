@@ -10,6 +10,7 @@ from bd.database import Session, engine, Base
 from models.movie import Movie as ModelMovie
 from fastapi.encoders import jsonable_encoder
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 app = FastAPI(
     title='Aprendiendo FastApi',
@@ -94,11 +95,6 @@ def login(user: User):
     )
 
 
-@app.get("/", tags=['inicio'], dependencies=[Depends(BearerJWT())])
-def read_root():
-    return HTMLResponse('<h2>Hola mundo!</h2>')
-
-
 @app.get('/movies', tags=['Movies'], status_code=200, dependencies=[Depends(BearerJWT())])
 def get_movies():
     db = Session()
@@ -178,3 +174,10 @@ def delete_movie(id: int):
         return JSONResponse(status_code=200, content={'message': 'Se ha eliminado una pelicula'})
     finally:
         db.close()
+
+
+app.mount(
+    "/",
+    StaticFiles(directory=os.path.join(os.path.dirname(__file__), "frontend"), html=True),
+    name="frontend",
+)
